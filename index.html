@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONERZIP | Oner Archive</title>
+
+<style>
+:root {
+  --red: #e4002b;
+  --black: #191919;
+  --gray: #f5f5f5;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: white;
+  color: var(--black);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 30px 6%;
+  border-bottom: 2px solid var(--red);
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: var(--red);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 22px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+nav a {
+  color: var(--black);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 5%;
+}
+
+.hero {
+  min-height: 420px;
+  background: linear-gradient(
+    135deg, #191919, #760018, #e4002b
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 10vw, 110px);
+  margin: 10px 0;
+  letter-spacing: -4px;
+}
+
+.hero p {
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+.intro {
+  padding: 55px 10px;
+  text-align: center;
+}
+
+.intro span {
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.intro h2 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.intro p {
+  color: #888;
+  font-size: 14px;
+}
+
+section {
+  padding: 35px 0;
+  border-top: 1px solid #ddd;
+}
+
+.section-title {
+  font-size: 22px;
+  letter-spacing: -1px;
+  margin-bottom: 25px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.photo {
+  aspect-ratio: 3 / 4;
+  background: var(--gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.item h3 {
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.filters button {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+.profile {
+  background: var(--gray);
+  padding: 30px;
+  line-height: 1.9;
+}
+
+footer {
+  border-top: 2px solid var(--red);
+  padding: 35px 15px;
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .hero {
+    min-height: 300px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+  <a href="#home" class="logo">oner.zip</a>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#profile">PROFILE</a>
+  <a href="#photo">PHOTO</a>
+  <a href="#video">VIDEO</a>
+  <a href="#archive">ARCHIVE</a>
+</nav>
+
+<main>
+
+<div class="hero">
+  <div>
+    <p>THE MOMENTS OF</p>
+    <h1>ONER.</h1>
+    <p>UNOFFICIAL FAN ARCHIVE</p>
+  </div>
+</div>
+
+<div class="intro">
+  <span>2002.12.24 — FOREVER</span>
+  <h2>ALL ABOUT ONER.</h2>
+  <p>너의 모든 순간을 기록하는 공간.</p>
+</div>
+
+<section id="archive">
+  <h2 class="section-title">LATEST ARCHIVE</h2>
+
+  <div class="filters">
+    <button class="active" onclick="filterYear('all', this)">ALL</button>
+    <button onclick="filterYear('2027', this)">2027</button>
+    <button onclick="filterYear('2026', this)">2026</button>
+    <button onclick="filterYear('2025', this)">2025</button>
+    <button onclick="filterYear('2024', this)">2024</button>
+  </div>
+
+  <div class="gallery" id="photo">
+
+    <article class="item" data-year="2027">
+      <div class="photo">PHOTO 01</div>
+      <div class="category">2027 / MATCH</div>
+      <h3>On the stage</h3>
+    </article>
+
+    <article class="item" data-year="2026">
+      <div class="photo">PHOTO 02</div>
+      <div class="category">2026 / PHOTO</div>
+      <h3>Off the stage</h3>
+    </article>
+
+    <article class="item" data-year="2025">
+      <div class="photo">PHOTO 03</div>
+      <div class="category">2025 / MOMENT</div>
+      <h3>Our memories</h3>
+    </article>
+
+  </div>
+</section>
+
+<section id="profile">
+  <h2 class="section-title">PROFILE</h2>
+  <div class="profile">
+    <h2>ONER | 문현준</h2>
+    <p>BIRTH : 2002.12.24</p>
+    <p>POSITION : JUNGLE</p>
+    <p>GAME : LEAGUE OF LEGENDS</p>
+  </div>
+</section>
+
+<section id="video">
+  <h2 class="section-title">VIDEO ARCHIVE</h2>
+  <p>영상이 업데이트될 예정입니다.</p>
+</section>
+
+</main>
+
+<footer>
+  © ONERZIP. ALL RIGHTS RESERVED.<br><br>
+  UNOFFICIAL FAN ARCHIVE
+</footer>
+
+<script>
+function filterYear(year, button) {
+  document.querySelectorAll('.item').forEach(item => {
+    item.style.display =
+      year === 'all' || item.dataset.year === year
+      ? '' : 'none';
+  });
+
+  document.querySelectorAll('.filters button')
+    .forEach(btn => btn.classList.remove('active'));
+
+  button.classList.add('active');
+}
+</script>
+
+</body>
+</html>
